@@ -122,10 +122,22 @@ async function forwardJsonRpc(rawLine) {
   }
 }
 
+const inFlight = new Set();
+let closing = false;
+
 rl.on("line", (line) => {
-  void forwardJsonRpc(line);
+  const p = forwardJsonRpc(line).finally(() => {
+    inFlight.delete(p);
+    if (closing && inFlight.size === 0) {
+      process.exit(0);
+    }
+  });
+  inFlight.add(p);
 });
 
 rl.on("close", () => {
-  process.exit(0);
+  closing = true;
+  if (inFlight.size === 0) {
+    process.exit(0);
+  }
 });

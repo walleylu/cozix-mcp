@@ -69,9 +69,11 @@ For **Claude Desktop** or stdio-only MCP hosts (works immediately with zero pack
 
 | Tool | Description |
 |---|---|
-| `search_open_files` | Search 22,700+ verified open datasets, GGUF/Safetensors model weights, and archives across Hugging Face, Zenodo, Internet Archive & GitHub with `agentTrust` scores and direct URLs. |
-| `resolve_coordinate` | Resolve a permanent COZIX coordinate (e.g. `COZIX-HF-...`) into live mirror URLs, verified `fileSize`, `sha256` checksum, license, and failover endpoint. |
-| `report_link_telemetry` | Give-to-Get flywheel: report fetch outcomes (`ok`, `dead`, `timeout`, `mismatch`) to improve global liveness routing and earn `+5` bonus credits. |
+| `search_cloud_files` | Search 22,700+ verified open datasets, GGUF/Safetensors model weights, and archives across Hugging Face, Zenodo, Internet Archive & GitHub with `agentTrust` scores and direct failover URLs. |
+| `resolve_coordinate` | Resolve a permanent COZIX coordinate (e.g. `HF-DATA-DV6EA5`) into live mirror URLs, verified `fileSize`, `sha256` checksum, license, and failover endpoint. |
+| `report_fetch_receipt` | Give-to-Get flywheel (always free): report fetch outcomes (`success`, `dead_link`, `auth_wall`, `checksum_mismatch`) to improve global liveness routing and earn `+5` bonus credits. |
+| `list_drives_and_topics` | List all 15 supported public cloud drive sectors and 8 curated open-resource verticals (always free). |
+| `create_badge_for_url` | Register or resolve a public open-resource URL into a permanent COZIX coordinate and embeddable live SVG status badge. |
 
 ---
 

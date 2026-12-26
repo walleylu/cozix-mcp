@@ -49,6 +49,18 @@ For **Claude Desktop**, Windsurf, Cline, or any local stdio MCP host:
 
 ---
 
+## Available MCP Tools
+
+| Tool | Description |
+|---|---|
+| `search_cloud_files` | Search 22,700+ verified open datasets, GGUF/Safetensors model weights, and archives across Hugging Face, Zenodo, Internet Archive & GitHub with `agentTrust` scores and direct failover URLs. |
+| `resolve_coordinate` | Resolve a permanent COZIX coordinate (e.g. `HF-DATA-DV6EA5`) into live mirror URLs, verified `fileSize`, `sha256` checksum, license, and failover endpoint. |
+| `report_fetch_receipt` | Give-to-Get flywheel (always free): report fetch outcomes (`success`, `dead_link`, `auth_wall`, `checksum_mismatch`) to improve global liveness routing and earn `+5` bonus credits. |
+| `list_drives_and_topics` | List all 15 supported public cloud drive sectors and 8 curated open-resource verticals (always free). |
+| `create_badge_for_url` | Register or resolve a public open-resource URL into a permanent COZIX coordinate and embeddable live SVG status badge. |
+
+---
+
 ## TypeScript / JavaScript SDK (`@cozix/sdk`)
 
 ```bash
@@ -59,7 +71,7 @@ npm install @cozix/sdk
 import { CozixClient } from "@cozix/sdk";
 
 const cozix = new CozixClient({ apiKey: process.env.COZIX_API_KEY });
-const { data } = await cozix.search("qwen gguf", { provider: "HF", limit: 5 });
+const { data } = await cozix.search("llama", { provider: "HF", limit: 5 });
 console.log(data.items[0]);
 ```
 
@@ -67,6 +79,7 @@ console.log(data.items[0]);
 
 ## Links
 
+- **Official MCP Registry**: `io.github.walleylu/cozix-mcp` ([API](https://registry.modelcontextprotocol.io/v0/servers?search=cozix))
 - **npm Packages**: [`@cozix/mcp`](https://www.npmjs.com/package/@cozix/mcp) · [`@cozix/sdk`](https://www.npmjs.com/package/@cozix/sdk)
 - **Developer Console & Free API Keys**: [https://cozix.io/console](https://cozix.io/console)
 - **Integration Guides**: [https://cozix.io/integrations](https://cozix.io/integrations)
