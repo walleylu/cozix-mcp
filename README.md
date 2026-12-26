@@ -1,6 +1,6 @@
 # COZIX MCP Server & SDK
 
-[![MCP Compatible](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%26%20stdio-111827?style=flat-square)](https://cozix.io/integrations)
+[![MCP Remote](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%28Zero%20Install%29-111827?style=flat-square)](https://cozix.io/integrations)
 [![x402 Base USDC](https://img.shields.io/badge/x402-Base%20Mainnet%20USDC-0052FF?style=flat-square)](https://cozix.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](./LICENSE)
 
@@ -24,9 +24,9 @@ COZIX solves this in one MCP call:
 
 ---
 
-## Quickstart (60 Seconds)
+## Quickstart (30 Seconds — Zero Install)
 
-### Option 1: Remote Streamable HTTP (Zero Install — Recommended)
+### Option 1: Remote Streamable HTTP (Recommended)
 
 **Claude Code CLI:**
 ```bash
@@ -46,7 +46,7 @@ claude mcp add --transport http cozix https://cozix.io/api/mcp
 
 *(Optional: add `"headers": { "Authorization": "Bearer cozix_live_..." }` for 1,000–300,000 monthly calls.)*
 
-### Option 2: Local stdio Bridge (`npx`)
+### Option 2: Local stdio Bridge (`mcp-remote`)
 
 For **Claude Desktop** or stdio-only MCP hosts:
 ```json
@@ -54,7 +54,7 @@ For **Claude Desktop** or stdio-only MCP hosts:
   "mcpServers": {
     "cozix": {
       "command": "npx",
-      "args": ["-y", "@cozix/mcp"]
+      "args": ["-y", "mcp-remote", "https://cozix.io/api/mcp"]
     }
   }
 }
@@ -72,28 +72,18 @@ For **Claude Desktop** or stdio-only MCP hosts:
 
 ---
 
-## TypeScript / JavaScript SDK (`@cozix/sdk`)
-
-```bash
-npm install @cozix/sdk
-```
+## Zero-Dependency REST & TypeScript SDK
 
 ```js
-import { CozixClient } from "@cozix/sdk";
-
-const cozix = new CozixClient({ apiKey: process.env.COZIX_API_KEY });
-const { data } = await cozix.search("qwen gguf", { provider: "HF", limit: 5 });
+// Works in Node 18+, Bun, Deno, and Cloudflare Workers with zero installs:
+const res = await fetch("https://cozix.io/v1/search?q=qwen+gguf&limit=5");
+const data = await res.json();
 console.log(data.items[0]);
 ```
 
-See [packages/sdk/README.md](./packages/sdk/README.md) for OpenAI / LangChain tool adapters (`asOpenAITool()`) and automatic **x402 Base USDC** retry hooks (`onPaymentRequired`).
+Full TypeScript SDK source (including `asOpenAITool()` and automatic **x402 Base USDC** `onPaymentRequired` retry) is in [`packages/sdk`](./packages/sdk).
 
 ---
-
-## Packages in This Repository
-
-- [`packages/mcp-server`](./packages/mcp-server) — `@cozix/mcp` zero-dependency stdio-to-Streamable-HTTP bridge + `server.json` + `smithery.yaml`
-- [`packages/sdk`](./packages/sdk) — `@cozix/sdk` zero-dependency TypeScript/JavaScript client
 
 ## Links
 

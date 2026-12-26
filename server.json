@@ -21,22 +21,5 @@
         }
       ]
     }
-  ],
-  "packages": [
-    {
-      "registry_name": "npm",
-      "name": "@cozix/mcp",
-      "version": "1.0.0",
-      "runtime_hint": "npx",
-      "package_arguments": [],
-      "environment_variables": [
-        {
-          "name": "COZIX_API_KEY",
-          "description": "Optional COZIX.io API key (free tier: 1,000 calls/mo at https://cozix.io/console). Omit for zero-auth anonymous discovery.",
-          "is_required": false,
-          "is_secret": true
-        }
-      ]
-    }
   ]
 }
