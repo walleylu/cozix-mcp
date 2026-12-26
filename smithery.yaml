@@ -1,0 +1,16 @@
+# Smithery.ai / Glama MCP Registry Configuration
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      cozixApiKey:
+        type: string
+        title: COZIX API Key (Optional)
+        description: Optional cozix_live_... API key from https://cozix.io/console (1,000 free calls/mo). Leave empty for anonymous free tier or x402 Base USDC.
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "@cozix/mcp"],
+      env: config.cozixApiKey ? { COZIX_API_KEY: config.cozixApiKey } : {}
+    })

@@ -1,0 +1,44 @@
+{
+  "name": "@cozix/sdk",
+  "version": "1.0.0",
+  "description": "Zero-dependency TypeScript/JavaScript SDK for COZIX.io — Dead-link-free open AI model weights & dataset gateway with SHA-256 verification, multi-mirror failover, Give-to-Get telemetry, and automatic HTTP 402 (x402 Base USDC) retry.",
+  "type": "module",
+  "main": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs"
+    }
+  },
+  "files": [
+    "index.mjs",
+    "index.d.ts",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "cozix",
+    "ai-agent",
+    "mcp",
+    "x402",
+    "datasets",
+    "model-weights",
+    "huggingface",
+    "langchain",
+    "openai-agents",
+    "vercel-ai-sdk"
+  ],
+  "homepage": "https://cozix.io/integrations",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/walleylu/cozix-mcp.git",
+    "directory": "packages/sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/walleylu/cozix-mcp/issues"
+  },
+  "license": "MIT"
+}

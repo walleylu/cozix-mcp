@@ -1,0 +1,41 @@
+{
+  "name": "@cozix/mcp",
+  "version": "1.0.0",
+  "description": "Official COZIX.io MCP Server — Dead-link-free open AI model weights & dataset gateway for AI Agents. Verified direct URLs, real file sizes, SHA-256 checksums, and multi-mirror failover across Hugging Face, Zenodo, Internet Archive & GitHub.",
+  "type": "module",
+  "bin": {
+    "cozix-mcp": "./bin/cozix-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "server.json",
+    "smithery.yaml"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "cozix",
+    "ai-agent",
+    "datasets",
+    "model-weights",
+    "gguf",
+    "huggingface",
+    "zenodo",
+    "sha256",
+    "x402"
+  ],
+  "homepage": "https://cozix.io/integrations",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/walleylu/cozix-mcp.git",
+    "directory": "packages/mcp-server"
+  },
+  "bugs": {
+    "url": "https://github.com/walleylu/cozix-mcp/issues"
+  },
+  "license": "MIT"
+}

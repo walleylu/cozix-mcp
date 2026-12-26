@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.cozix/file-intelligence",
+  "description": "Dead-link-free open AI model weights & dataset gateway for AI Agents — verified direct URLs, real byte sizes, SHA-256 checksums, and multi-mirror failover across Hugging Face, Zenodo, Internet Archive & GitHub (free anonymous tier, API keys, and x402 Base USDC).",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/walleylu/cozix-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "transport_type": "streamable-http",
+      "url": "https://cozix.io/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer cozix_live_... API key for 1,000–300,000 monthly calls (https://cozix.io/console). Omit for 20 free anonymous calls/hr.",
+          "is_required": false,
+          "is_secret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registry_name": "npm",
+      "name": "@cozix/mcp",
+      "version": "1.0.0",
+      "runtime_hint": "npx",
+      "package_arguments": [],
+      "environment_variables": [
+        {
+          "name": "COZIX_API_KEY",
+          "description": "Optional COZIX.io API key (free tier: 1,000 calls/mo at https://cozix.io/console). Omit for zero-auth anonymous discovery.",
+          "is_required": false,
+          "is_secret": true
+        }
+      ]
+    }
+  ]
+}
