@@ -1,4 +1,4 @@
-# Smithery.ai / Glama MCP Registry Configuration (Zero-Install Remote Streamable HTTP via mcp-remote)
+# Smithery.ai / Glama MCP Registry Configuration
 startCommand:
   type: stdio
   configSchema:
@@ -11,7 +11,6 @@ startCommand:
   commandFunction: |-
     (config) => ({
       command: "npx",
-      args: config.cozixApiKey
-        ? ["-y", "mcp-remote", "https://cozix.io/api/mcp", "--header", `Authorization: Bearer ${config.cozixApiKey}`]
-        : ["-y", "mcp-remote", "https://cozix.io/api/mcp"]
+      args: ["-y", "@cozix/mcp"],
+      env: config.cozixApiKey ? { COZIX_API_KEY: config.cozixApiKey } : {}
     })

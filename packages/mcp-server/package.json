@@ -31,7 +31,7 @@
   "homepage": "https://cozix.io/integrations",
   "repository": {
     "type": "git",
-    "url": "https://github.com/walleylu/cozix-mcp.git",
+    "url": "git+https://github.com/walleylu/cozix-mcp.git",
     "directory": "packages/mcp-server"
   },
   "bugs": {

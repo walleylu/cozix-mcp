@@ -1,6 +1,7 @@
 # COZIX MCP Server & SDK
 
-[![MCP Remote](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%28Zero%20Install%29-111827?style=flat-square)](https://cozix.io/integrations)
+[![npm @cozix/mcp](https://img.shields.io/npm/v/@cozix/mcp?label=%40cozix%2Fmcp&style=flat-square&color=111827)](https://www.npmjs.com/package/@cozix/mcp)
+[![npm @cozix/sdk](https://img.shields.io/npm/v/@cozix/sdk?label=%40cozix%2Fsdk&style=flat-square&color=0f766e)](https://www.npmjs.com/package/@cozix/sdk)
 [![x402 Base USDC](https://img.shields.io/badge/x402-Base%20Mainnet%20USDC-0052FF?style=flat-square)](https://cozix.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](./LICENSE)
 
@@ -10,23 +11,9 @@ Give **Claude Code, Claude Desktop, Cursor, Windsurf, Cline**, and autonomous ag
 
 ---
 
-## Why COZIX?
+## Quickstart (30 Seconds)
 
-AI coding and ML agents frequently fail when fetching open datasets or GGUF/Safetensors weights: dead URLs, HTML download traps, unknown file sizes, and zero integrity verification.
-
-COZIX solves this in one MCP call:
-- **Direct Fetchable URLs** — pre-verified liveness across Hugging Face, Zenodo, Internet Archive & GitHub
-- **Integrity & Sizing** — real byte sizes, cryptographic SHA-256 checksums (where available), and commercial-safety license signals
-- **Multi-Mirror Failover** — permanent coordinates (`COZIX-...`) that automatically resolve to live mirrors
-- **Zero-Auth Free Trial** — **20 free anonymous calls/hour** with zero signup, or **1,000 free calls/month** with a free key from [cozix.io/console](https://cozix.io/console)
-- **Give-to-Get Flywheel** — report link health telemetry (`report_link_telemetry`) to earn **+5 bonus credits** per verified receipt
-- **Machine-Native x402** — autonomous agents with a Base wallet can settle per-call micropayments automatically via **HTTP 402 (Base Mainnet USDC)**
-
----
-
-## Quickstart (30 Seconds — Zero Install)
-
-### Option 1: Remote Streamable HTTP (Recommended)
+### Option 1: Remote Streamable HTTP (Zero Install — Recommended)
 
 **Claude Code CLI:**
 ```bash
@@ -44,50 +31,43 @@ claude mcp add --transport http cozix https://cozix.io/api/mcp
 }
 ```
 
-*(Optional: add `"headers": { "Authorization": "Bearer cozix_live_..." }` for 1,000–300,000 monthly calls.)*
+### Option 2: Official npm stdio Bridge (`npx -y @cozix/mcp`)
 
-### Option 2: Local stdio Bridge (`mcp-remote`)
-
-For **Claude Desktop** or stdio-only MCP hosts:
+For **Claude Desktop**, Windsurf, Cline, or any local stdio MCP host:
 ```json
 {
   "mcpServers": {
     "cozix": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://cozix.io/api/mcp"]
+      "args": ["-y", "@cozix/mcp"]
     }
   }
 }
 ```
 
----
-
-## MCP Tools
-
-| Tool | Purpose |
-|---|---|
-| `search_open_files` | Search 22,700+ verified open datasets, GGUF/Safetensors weights, and archives with `agentTrust` scores and direct failover URLs. |
-| `resolve_coordinate` | Resolve a permanent COZIX coordinate into live mirror URLs, verified `fileSize`, `sha256`, license, and failover endpoint. |
-| `report_link_telemetry` | Report fetch outcomes (`ok`, `dead`, `timeout`, `mismatch`) to earn `+5` bonus credits and keep global routing fresh. |
+*(Optional: add `COZIX_API_KEY` from [cozix.io/console](https://cozix.io/console) for 1,000–300,000 calls/mo. Omit for 20 free anonymous calls/hr or automatic x402 Base USDC.)*
 
 ---
 
-## Zero-Dependency REST & TypeScript SDK
+## TypeScript / JavaScript SDK (`@cozix/sdk`)
 
-```js
-// Works in Node 18+, Bun, Deno, and Cloudflare Workers with zero installs:
-const res = await fetch("https://cozix.io/v1/search?q=qwen+gguf&limit=5");
-const data = await res.json();
-console.log(data.items[0]);
+```bash
+npm install @cozix/sdk
 ```
 
-Full TypeScript SDK source (including `asOpenAITool()` and automatic **x402 Base USDC** `onPaymentRequired` retry) is in [`packages/sdk`](./packages/sdk).
+```js
+import { CozixClient } from "@cozix/sdk";
+
+const cozix = new CozixClient({ apiKey: process.env.COZIX_API_KEY });
+const { data } = await cozix.search("qwen gguf", { provider: "HF", limit: 5 });
+console.log(data.items[0]);
+```
 
 ---
 
 ## Links
 
+- **npm Packages**: [`@cozix/mcp`](https://www.npmjs.com/package/@cozix/mcp) · [`@cozix/sdk`](https://www.npmjs.com/package/@cozix/sdk)
 - **Developer Console & Free API Keys**: [https://cozix.io/console](https://cozix.io/console)
 - **Integration Guides**: [https://cozix.io/integrations](https://cozix.io/integrations)
 - **Human Search Portal**: [https://cozix.net](https://cozix.net)
-- **Agent Discovery**: [`/llms.txt`](https://cozix.io/llms.txt) · [`/.well-known/mcp.json`](https://cozix.io/.well-known/mcp.json) · [`/.well-known/agent.json`](https://cozix.io/.well-known/agent.json)
