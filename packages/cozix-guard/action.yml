@@ -1,0 +1,29 @@
+name: "COZIX Guard — AI Open-Data Supply-Chain Check"
+description: "Scans repos for 404 dead AI model/dataset links, non-commercial licenses, and missing SHA-256 checksums."
+inputs:
+  paths:
+    description: "Space-separated files or directories to scan (default: .)"
+    required: false
+    default: "."
+  commercial_safe:
+    description: "Fail if any Hugging Face model/dataset lacks a commercial-safe license (MIT/Apache-2.0/BSD/CC0/CC-BY)"
+    required: false
+    default: "true"
+  require_sha256:
+    description: "Fail if any Hugging Face model/dataset lacks a 64-char LFS SHA-256 checksum"
+    required: false
+    default: "false"
+runs:
+  using: "composite"
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+    - name: Run COZIX Guard
+      shell: bash
+      run: |
+        FLAGS="--markdown"
+        if [ "${{ inputs.commercial_safe }}" = "true" ]; then FLAGS="$FLAGS --commercial-safe"; fi
+        if [ "${{ inputs.require_sha256 }}" = "true" ]; then FLAGS="$FLAGS --require-sha256"; fi
+        node "${{ github.action_path }}/bin/cozix-guard.mjs" ${{ inputs.paths }} $FLAGS >> "$GITHUB_STEP_SUMMARY"

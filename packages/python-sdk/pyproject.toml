@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cozix"
+version = "1.0.0"
+description = "Zero-dependency Python SDK for COZIX.io — Open-Data Safety Sentinel for AI Agents (commercial license gate, 64-char SHA-256 verification, and multi-mirror failover)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "COZIX.io", email = "legal@cozix.net" }]
+keywords = ["cozix", "ai-agent", "mcp", "huggingface", "datasets", "sha256", "langchain", "rag"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://cozix.io"
+Documentation = "https://cozix.io/integrations"
+Repository = "https://github.com/walleylu/cozix-mcp"

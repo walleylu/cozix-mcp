@@ -1,6 +1,6 @@
 {
   "name": "@cozix/sdk",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-dependency TypeScript/JavaScript SDK for COZIX.io — Dead-link-free open AI model weights & dataset gateway with SHA-256 verification, multi-mirror failover, Give-to-Get telemetry, and automatic HTTP 402 (x402 Base USDC) retry.",
   "type": "module",
   "main": "./index.mjs",

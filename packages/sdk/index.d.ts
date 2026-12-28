@@ -9,6 +9,8 @@ export interface CozixSearchOptions {
   provider?: string;
   category?: string;
   language?: string;
+  commercialSafe?: boolean;
+  requireSha256?: boolean;
   limit?: number;
 }
 
@@ -57,6 +59,7 @@ export class CozixPaymentRequiredError extends Error {
 export class CozixClient {
   constructor(options?: CozixClientOptions);
   search(query: string, opts?: CozixSearchOptions): Promise<CozixApiResult<CozixSearchResponse>>;
+  safeSearch(query: string, opts?: Omit<CozixSearchOptions, "commercialSafe" | "requireSha256">): Promise<CozixApiResult<CozixSearchResponse>>;
   resolve(coordinate: string): Promise<CozixApiResult<Record<string, unknown>>>;
   reportReceipt(input: {
     coordinate: string;

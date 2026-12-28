@@ -1,0 +1,34 @@
+{
+  "name": "@cozix/guard",
+  "version": "1.0.0",
+  "description": "CI/CD & PR supply-chain guard by COZIX.io — scans repos for dead AI model/dataset links (404), non-commercial licenses, and missing/drifted SHA-256 checksums.",
+  "type": "module",
+  "bin": {
+    "cozix-guard": "./bin/cozix-guard.mjs"
+  },
+  "files": [
+    "bin/cozix-guard.mjs",
+    "action.yml",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "cozix",
+    "ai-security",
+    "supply-chain",
+    "sha256",
+    "huggingface",
+    "github-action",
+    "ci-cd",
+    "dead-links"
+  ],
+  "homepage": "https://cozix.io/integrations",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/walleylu/cozix-mcp.git",
+    "directory": "packages/cozix-guard"
+  },
+  "license": "MIT"
+}

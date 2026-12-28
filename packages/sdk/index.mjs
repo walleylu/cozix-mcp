@@ -76,14 +76,24 @@ export class CozixClient {
 
   /**
    * Search verified open datasets, model weights, and cloud files.
+   * Pass `{ commercialSafe: true, requireSha256: true }` to enforce Pre-Flight Safety Gating.
    */
   async search(query, opts = {}) {
     const sp = new URLSearchParams({ q: query });
     if (opts.provider) sp.set("provider", opts.provider);
     if (opts.category) sp.set("category", opts.category);
     if (opts.language) sp.set("language", opts.language);
+    if (opts.commercialSafe) sp.set("commercial_safe", "true");
+    if (opts.requireSha256) sp.set("require_sha256", "true");
     if (opts.limit) sp.set("limit", String(opts.limit));
     return this._request(`/v1/search?${sp.toString()}`);
+  }
+
+  /**
+   * Safety-gated search: strictly requires permissive commercial licenses AND 64-char SHA-256 checksums.
+   */
+  async safeSearch(query, opts = {}) {
+    return this.search(query, { ...opts, commercialSafe: true, requireSha256: true });
   }
 
   /**
@@ -119,13 +129,15 @@ export class CozixClient {
           properties: {
             query: { type: "string", description: "Keywords, dataset name, model ID, or format" },
             provider: { type: "string", enum: ["HF", "GH", "IA"], description: "Optional provider filter" },
+            commercialSafe: { type: "boolean", description: "Require commercial-safe license (MIT/Apache-2.0/BSD/CC0/CC-BY)" },
+            requireSha256: { type: "boolean", description: "Require verified 64-char cryptographic SHA-256 checksum" },
             limit: { type: "number", description: "Max results (1-25, default 5)" },
           },
           required: ["query"],
         },
       },
-      execute: async ({ query, provider, limit = 5 }) => {
-        const res = await this.search(query, { provider, limit });
+      execute: async ({ query, provider, commercialSafe = true, requireSha256 = false, limit = 5 }) => {
+        const res = await this.search(query, { provider, commercialSafe, requireSha256, limit });
         return res.data;
       },
     };
