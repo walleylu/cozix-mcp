@@ -80,8 +80,24 @@ async function auditUrl(url, opts) {
     issues: [],
   };
 
+  const HF_RESERVED_PREFIXES = new Set([
+    "docs",
+    "spaces",
+    "collections",
+    "blog",
+    "papers",
+    "models",
+    "datasets",
+    "organizations",
+    "settings",
+    "login",
+    "join",
+  ]);
   const hfDs = url.match(/^https:\/\/huggingface\.co\/datasets\/([a-zA-Z0-9._-]+\/[a-zA-Z0-9._-]+)/i);
-  const hfModel = !hfDs ? url.match(/^https:\/\/huggingface\.co\/([a-zA-Z0-9._-]+\/[a-zA-Z0-9._-]+)/i) : null;
+  const hfModelRaw = !hfDs ? url.match(/^https:\/\/huggingface\.co\/([a-zA-Z0-9._-]+)\/([a-zA-Z0-9._-]+)/i) : null;
+  const hfModel = hfModelRaw && !HF_RESERVED_PREFIXES.has(hfModelRaw[1].toLowerCase())
+    ? [hfModelRaw[0], `${hfModelRaw[1]}/${hfModelRaw[2]}`]
+    : null;
 
   if (hfDs || hfModel) {
     const kind = hfDs ? "datasets" : "models";
