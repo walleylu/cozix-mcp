@@ -22,8 +22,14 @@ runs:
         node-version: "20"
     - name: Run COZIX Guard
       shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_COMMERCIAL_SAFE: ${{ inputs.commercial_safe }}
+        INPUT_REQUIRE_SHA256: ${{ inputs.require_sha256 }}
       run: |
-        FLAGS="--markdown"
-        if [ "${{ inputs.commercial_safe }}" = "true" ]; then FLAGS="$FLAGS --commercial-safe"; fi
-        if [ "${{ inputs.require_sha256 }}" = "true" ]; then FLAGS="$FLAGS --require-sha256"; fi
-        node "${{ github.action_path }}/bin/cozix-guard.mjs" ${{ inputs.paths }} $FLAGS >> "$GITHUB_STEP_SUMMARY"
+        FLAGS=(--markdown)
+        if [ "$INPUT_COMMERCIAL_SAFE" = "true" ]; then FLAGS+=(--commercial-safe); fi
+        if [ "$INPUT_REQUIRE_SHA256" = "true" ]; then FLAGS+=(--require-sha256); fi
+        read -r -a TARGET_PATHS <<< "$INPUT_PATHS"
+        node "$ACTION_PATH/bin/cozix-guard.mjs" "${TARGET_PATHS[@]}" "${FLAGS[@]}" >> "$GITHUB_STEP_SUMMARY"
